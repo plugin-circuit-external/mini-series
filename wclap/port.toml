@@ -20,7 +20,7 @@ description = "Moves the sound from side to side, up to once a second"
 [upstream]
 repository = "https://github.com/DISTRHO/Mini-Series"
 commit = "b290b09bb58fd05489e122b2158d97196dc9abf8" # the newest, of January 2026
-changes = "Built for WebAssembly, with the editor as a separate web module and the about picture inside it. Bad samples and levels above 40 dBFS don't stay in the filters, a low crossover at 0 Hz leaves no constant offset, and a new instance uses the 220 Hz it shows."
+changes = "Built for WebAssembly, with the editor as a separate web module and the about picture inside it. Bad samples and levels above 40 dBFS don't stay in the filters, a low crossover at 0 Hz leaves no constant offset, and a new instance uses the 220 Hz it shows. Knobs turn as far on HiDPI screens as on others."
 
 # Compiled in from the plugins' DistrhoArtwork files and named in their about pictures
 [[component]]

@@ -39,5 +39,7 @@ Not tested: the pages in a native host, touch.
 - 3 Band EQ and 3 Band Splitter: a new instance showed 220 Hz for Low-Mid Freq but used 200 Hz until the knob was moved or a session was
   loaded. It uses 220 Hz now.
 - `MINI_ABOUT_OVERLAY` in the three `DistrhoUI*.hpp` puts `wclap/AboutOverlay.hpp` in the place of the about window.
+- A drag turns the knobs as far at 200 % scaling as at 100 %. By its source, the original needs twice the distance there, because DPF divides
+  the mouse position by the scale factor twice (changed in the kit's copy of DPF).
 
 New are this folder, the workflow, and a paragraph in the README. The original's workflow is gone.
