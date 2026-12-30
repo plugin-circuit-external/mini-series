@@ -16,6 +16,7 @@
  */
 
 #include "DistrhoPluginPingPongPan.hpp"
+#include "../MiniSafety.hpp"
 
 #include <cmath>
 
@@ -151,8 +152,8 @@ void DistrhoPluginPingPongPan::run(const float** inputs, float** outputs, uint32
         if ((wavePos += waveSpeed) >= k2PI)
             wavePos -= k2PI;
 
-        out1[i] = in1[i] * (pan > 0.0f ? 1.0f-pan : 1.0f);
-        out2[i] = in2[i] * (pan < 0.0f ? 1.0f+pan : 1.0f);
+        out1[i] = safeOutput(safeInput(in1[i]) * (pan > 0.0f ? 1.0f-pan : 1.0f));
+        out2[i] = safeOutput(safeInput(in2[i]) * (pan < 0.0f ? 1.0f+pan : 1.0f));
     }
 }
 

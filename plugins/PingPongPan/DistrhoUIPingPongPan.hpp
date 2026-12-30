@@ -20,6 +20,10 @@
 #include "DistrhoUI.hpp"
 #include "ImageWidgets.hpp"
 
+#ifdef MINI_ABOUT_OVERLAY // web pages have no second window
+# include "AboutOverlay.hpp"
+#endif
+
 START_NAMESPACE_DISTRHO
 
 // -----------------------------------------------------------------------
@@ -50,7 +54,11 @@ protected:
 
 private:
     Image fImgBackground;
+#ifdef MINI_ABOUT_OVERLAY
+    AboutOverlay fAboutWindow;
+#else
     ImageAboutWindow fAboutWindow;
+#endif
 
     ScopedPointer<ImageButton> fButtonAbout;
     ScopedPointer<ImageKnob>   fKnobFreq, fKnobWidth;

@@ -16,6 +16,7 @@
  */
 
 #include "DistrhoPlugin3BandEQ.hpp"
+#include "../MiniSafety.hpp"
 
 #include <cmath>
 
@@ -173,7 +174,7 @@ void DistrhoPlugin3BandEQ::setParameterValue(uint32_t index, float value)
         freqLP = fLowMidFreq;
         xLP  = std::exp(-2.0f * kPI * freqLP / (float)getSampleRate());
         a0LP = 1.0f - xLP;
-        b1LP = -xLP;
+        b1LP = -fadingPole(xLP, (float)getSampleRate());
         break;
     case paramMidHighFreq:
         fMidHighFreq = std::fmax(value, fLowMidFreq);
@@ -200,7 +201,7 @@ void DistrhoPlugin3BandEQ::loadProgram(uint32_t index)
 
     // Internal stuff
     lowVol = midVol = highVol = outVol = 1.0f;
-    freqLP = 200.0f;
+    freqLP = 220.0f;
     freqHP = 2000.0f;
 
     // reset filter values
@@ -217,7 +218,7 @@ void DistrhoPlugin3BandEQ::activate()
     xLP  = std::exp(-2.0f * kPI * freqLP / sr);
 
     a0LP = 1.0f - xLP;
-    b1LP = -xLP;
+    b1LP = -fadingPole(xLP, sr);
 
     xHP  = std::exp(-2.0f * kPI * freqHP / sr);
     a0HP = 1.0f - xHP;
@@ -239,18 +240,21 @@ void DistrhoPlugin3BandEQ::run(const float** inputs, float** outputs, uint32_t f
 
     for (uint32_t i=0; i < frames; ++i)
     {
-        tmp1LP = a0LP * in1[i] - b1LP * tmp1LP + kDC_ADD;
-        tmp2LP = a0LP * in2[i] - b1LP * tmp2LP + kDC_ADD;
+        const float s1 = safeInput(in1[i]);
+        const float s2 = safeInput(in2[i]);
+
+        tmp1LP = a0LP * s1 - b1LP * tmp1LP + kDC_ADD;
+        tmp2LP = a0LP * s2 - b1LP * tmp2LP + kDC_ADD;
         out1LP = tmp1LP - kDC_ADD;
         out2LP = tmp2LP - kDC_ADD;
 
-        tmp1HP = a0HP * in1[i] - b1HP * tmp1HP + kDC_ADD;
-        tmp2HP = a0HP * in2[i] - b1HP * tmp2HP + kDC_ADD;
-        out1HP = in1[i] - tmp1HP - kDC_ADD;
-        out2HP = in2[i] - tmp2HP - kDC_ADD;
+        tmp1HP = a0HP * s1 - b1HP * tmp1HP + kDC_ADD;
+        tmp2HP = a0HP * s2 - b1HP * tmp2HP + kDC_ADD;
+        out1HP = s1 - tmp1HP - kDC_ADD;
+        out2HP = s2 - tmp2HP - kDC_ADD;
 
-        out1[i] = (out1LP*lowVol + (in1[i] - out1LP - out1HP)*midVol + out1HP*highVol) * outVol;
-        out2[i] = (out2LP*lowVol + (in2[i] - out2LP - out2HP)*midVol + out2HP*highVol) * outVol;
+        out1[i] = safeOutput((out1LP*lowVol + (s1 - out1LP - out1HP)*midVol + out1HP*highVol) * outVol);
+        out2[i] = safeOutput((out2LP*lowVol + (s2 - out2LP - out2HP)*midVol + out2HP*highVol) * outVol);
     }
 }
 

@@ -1,0 +1,33 @@
+title = "DISTRHO Mini-Series"
+description = "Three small effects based on the LOSER-Dev plugins"
+authors = ["Michael Gruhn", "Filipe Coelho"]
+license = "LGPL-3.0-only"
+homepage = "https://github.com/DISTRHO/Mini-Series"
+version = "1.0.0" # as getVersion() says, the original has no tags
+
+[bundle.3-band-eq]
+title = "3 Band EQ"
+description = "Equalizer with three bands and two adjustable crossovers"
+
+[bundle.3-band-splitter]
+title = "3 Band Splitter"
+description = "Splits a stereo signal into low, mid and high, each with an output of its own"
+
+[bundle.ping-pong-pan]
+title = "Ping Pong Pan"
+description = "Moves the sound from side to side, up to once a second"
+
+[upstream]
+repository = "https://github.com/DISTRHO/Mini-Series"
+commit = "b290b09bb58fd05489e122b2158d97196dc9abf8" # the newest, of January 2026
+changes = "Built for WebAssembly, with the editor as a separate web module and the about picture inside it. Bad samples and levels above 40 dBFS don't stay in the filters, a low crossover at 0 Hz leaves no constant offset, and a new instance uses the 220 Hz it shows."
+
+# Compiled in from the plugins' DistrhoArtwork files and named in their about pictures
+[[component]]
+name = "Mini-Series artwork"
+kind = "artwork"
+license = "LGPL-3.0-only"
+url = "https://github.com/DISTRHO/Mini-Series"
+copyright = ["Artwork by nieee, published as part of the DISTRHO Mini-Series under LGPL-3.0 (see LICENSE), without a notice of its own"]
+note = "Background, knob, slider, buttons and about picture"
+notice = ["LICENSE", "wclap/GPL-3.0.txt"]
